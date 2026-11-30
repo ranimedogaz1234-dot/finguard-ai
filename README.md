@@ -124,8 +124,8 @@ On first start the API creates `src/FinGuard.Api/App_Data/finguard.db`, applies 
 | Analyst | `analyst@finguard.demo` | `FinGuard-Demo-2026!` |
 | Analyst | `lina.analyst@finguard.demo` | `FinGuard-Demo-2026!` |
 
-**Frontend dev server with hot reload:** run `cd web && npm run dev` (http://localhost:5173) while the API is running.
-**API reference:** http://localhost:5080/scalar (Development only).
+- **Frontend dev server with hot reload:** run `cd web && npm run dev` (http://localhost:5173) while the API is running.
+- **API reference:** http://localhost:5080/scalar (Development only).
 
 ### Things to try
 
