@@ -58,7 +58,7 @@ IBANs are masked (`FR76 •••• 0189`) in every explanation, API response a
 
 ## 3. Alert workflow: [`AlertWorkflow`](../src/FinGuard.Domain/FraudDetector.cs)
 
-```
+```text
 Open ──► Investigating ──► Escalated ──► (admin) ConfirmedFraud
   │            │    ▲           │
   │            │    └───────────┘
