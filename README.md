@@ -10,7 +10,7 @@ Invoice verification · Supplier risk intelligence · Fraud detection & investig
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![EF Core](https://img.shields.io/badge/EF%20Core-10-6C3FC5)
-![Tests](https://img.shields.io/badge/tests-137%20passing-2EA44F)
+![Tests](https://img.shields.io/badge/tests-170%20passing-2EA44F)
 
 ![FinGuard AI dashboard](docs/screenshots/dashboard-dark.png)
 
