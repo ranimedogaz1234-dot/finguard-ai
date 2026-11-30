@@ -2,7 +2,7 @@
 
 # FinGuard AI
 
-**Explainable financial controls for accounts payable.**
+**Explainable financial controls for accounts payable.**<br>
 Invoice verification · Supplier risk intelligence · Fraud detection & investigation · Grounded AI assistant
 
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
