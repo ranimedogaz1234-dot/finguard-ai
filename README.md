@@ -99,13 +99,13 @@ Detailed docs: [detection rules](docs/DETECTION_RULES.md) · [risk scoring](docs
 | Layer | Technologies |
 |---|---|
 | Backend | ASP.NET Core 10 Web API, C#, EF Core 10 (SQLite), cookie auth + antiforgery, built-in rate limiter, RFC 7807 problem details, OpenAPI + Scalar, health checks, PdfPig |
-| Frontend | React 19, TypeScript, Vite, React Router, TanStack Query, Recharts, custom CSS design system (dark/light, glass panels) |
+| Frontend | React 19, TypeScript 5.8, Vite 7, React Router 7, TanStack Query 5, Recharts 2, custom CSS design system (dark/light, glass panels) |
 | Testing | xUnit, `WebApplicationFactory`, Vitest, Testing Library, Playwright |
 | CI | GitHub Actions: backend, frontend, end-to-end and dependency-audit jobs |
 
 ## Getting started
 
-**Prerequisites:** .NET SDK 10 and Node.js 20.19+.
+**Prerequisites:** .NET SDK 10.0.100 or a later 10.0 feature band (pinned in [`global.json`](global.json)) and Node.js 20.19+ or 22.12+ (required by Vite 7).
 
 ```bash
 git clone https://github.com/ranimedogaz1234-dot/finguard-ai.git
@@ -116,7 +116,7 @@ cd web && npm install && npm run build && cd ..
 dotnet run --project src/FinGuard.Api          # http://localhost:5080
 ```
 
-On first start the API creates `src/FinGuard.Api/App_Data/finguard.db`, applies migrations and seeds fictional demo data (Development only). Open http://localhost:5080 and sign in with a demo account:
+On first start the API creates `src/FinGuard.Api/App_Data/finguard.db`, applies migrations and seeds fictional demo data (Development only). Open <http://localhost:5080> and sign in with a demo account:
 
 | Role | Email | Password (demo only) |
 |---|---|---|
@@ -124,8 +124,8 @@ On first start the API creates `src/FinGuard.Api/App_Data/finguard.db`, applies 
 | Analyst | `analyst@finguard.demo` | `FinGuard-Demo-2026!` |
 | Analyst | `lina.analyst@finguard.demo` | `FinGuard-Demo-2026!` |
 
-- **Frontend dev server with hot reload:** run `cd web && npm run dev` (http://localhost:5173) while the API is running.
-- **API reference:** http://localhost:5080/scalar (Development only).
+- **Frontend dev server with hot reload:** run `cd web && npm run dev` (<http://localhost:5173>) while the API is running.
+- **API reference:** <http://localhost:5080/scalar> (Development only).
 
 ### Things to try
 
@@ -163,8 +163,9 @@ dotnet user-secrets set "Assistant:Model"    "<model id>" --project src/FinGuard
 
 ```bash
 dotnet test                                                    # domain + API integration/security
-cd web && npm test                                             # component tests
-cd web && npm run build && npx playwright install chromium && npm run e2e   # E2E, desktop + mobile
+cd web
+npm test                                                       # component tests
+npm run build && npx playwright install chromium && npm run e2e   # E2E, desktop + mobile
 ```
 
 ### Verified results
