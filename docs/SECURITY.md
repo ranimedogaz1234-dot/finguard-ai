@@ -14,7 +14,7 @@ each control; anything not listed there has not been tested automatically.
 | A02 Cryptographic failures | PBKDF2 password hashing (ASP.NET Core Identity hasher, automatic rehash); reset tokens: 256-bit random, stored as SHA-256, single-use, 30-minute expiry; HSTS + HTTPS redirect outside Development | `AuthService` | `PasswordReset_WorksOnce_AndInvalidatesExistingSessions` |
 | A03 Injection | EF Core parameterised queries only (no raw SQL); DTO validation attributes; all report output HTML-encoded; assistant output rendered without `innerHTML` | services, `ReportBuilder`, `RichText` | `InjectionLikeSearch_IsHandledAsData`, `Report_EscapesUserContent`, `RichText` component test |
 | A04 Insecure design | Rule decisions are recommendations; humans approve; alerts are "suspicious" until an admin confirms | domain | domain tests |
-| A04 Resource limits | JSON bodies capped at 256 KB (413), uploads at 6 MB; search terms capped at 100 chars; PDF parsing limited to 10 pages and a 10 s time budget | `RequestSizeLimitMiddleware`, `Paging.Term`, `PdfExtractionService` | `OversizedJsonBody_IsRejectedWith413` |
+| A04 Resource limits | JSON bodies capped at 256 KB (413), upload requests at 6 MB (a 5 MB PDF plus multipart overhead); search terms capped at 100 chars; PDF parsing limited to 10 pages and a 10 s time budget | `RequestSizeLimitMiddleware`, `Paging.Term`, `PdfExtractionService` | `OversizedJsonBody_IsRejectedWith413` |
 | A05 Misconfiguration | CSP (`script-src 'self'`, `frame-ancestors 'none'`), `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP, `Cache-Control: no-store` on the API; CORS restricted to configured origins; OpenAPI only in Development unless enabled | `SecurityHeadersMiddleware`, `Program.cs` | `SecurityHeaders_ArePresent` |
 | A05 Error handling | Central `IExceptionHandler` returns RFC 7807 problem details with a trace ID; stack traces never sent | `GlobalExceptionHandler` | `Errors_DoNotLeakInternals` |
 | A05 Information exposure | Anonymous `/api/system/info` reveals no business settings (approval threshold moved to authenticated `/api/system/settings`); analysts' activity feed excludes sign-in and user-admin events; `Server` header removed; `Cross-Origin-Resource-Policy: same-origin` | `SystemController`, `DashboardService`, `Program.cs` | `AnonymousInfo_DoesNotRevealTheApprovalThreshold`, `AnalystActivityFeed_ExcludesOtherUsersSignInEvents`, `SecurityHeaders_IncludeCrossOriginResourcePolicy` |
@@ -33,13 +33,13 @@ each control; anything not listed there has not been tested automatically.
 
 Automated tests show that these controls work as designed. They do not prove the application is free of vulnerabilities. Known gaps:
 
-* **No multi-factor authentication.** Password plus lockout is the only barrier.
-* **Lockout can be abused for denial of service:** five wrong passwords lock any account for 15 minutes.
-* **Registration reveals whether an email exists** ("account already exists"). Login and password reset don't.
-* **Rate limiting is in-memory**, so it doesn't hold across several instances.
-* **Uploaded PDFs are not malware-scanned.** They are stored outside the web root and only served as downloads, but production use should add scanning. PDF parsing runs in-process; the time budget stops the request, not the parsing thread.
-* **Prompt injection:** supplier-controlled text (for example line descriptions) reaches a live model. The model has no tools and can't change data, but it could be manipulated into a misleading answer. Answers are labelled and should be checked against the records.
-* **Single-tenant authorization:** every signed-in user can read all suppliers, invoices and alerts. That's intended for one finance team, but not for multi-tenant use.
-* **Development-only conveniences:** the mail outbox and the demo-account password are only available in Development. Never expose a Development instance publicly.
-* **Dependencies:** `npm audit` and `dotnet list package --vulnerable` run in CI, but new advisories appear over time.
-* **No independent penetration test** has been performed.
+- **No multi-factor authentication.** Password plus lockout is the only barrier.
+- **Lockout can be abused for denial of service:** five wrong passwords lock any account for 15 minutes.
+- **Registration reveals whether an email exists** ("account already exists"). Login and password reset don't.
+- **Rate limiting is in-memory**, so it doesn't hold across several instances.
+- **Uploaded PDFs are not malware-scanned.** They are stored outside the web root and only served as downloads, but production use should add scanning. PDF parsing runs in-process; the time budget stops the request, not the parsing thread.
+- **Prompt injection:** supplier-controlled text (for example line descriptions) reaches a live model. The model has no tools and can't change data, but it could be manipulated into a misleading answer. Answers are labelled and should be checked against the records.
+- **Single-tenant authorization:** every signed-in user can read all suppliers, invoices and alerts. That's intended for one finance team, but not for multi-tenant use.
+- **Development-only conveniences:** the mail outbox and the demo-account password are only available in Development. Never expose a Development instance publicly.
+- **Dependencies:** `npm audit` and `dotnet list package --vulnerable` run in CI, but new advisories appear over time.
+- **No independent penetration test** has been performed.
