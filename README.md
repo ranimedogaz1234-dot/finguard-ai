@@ -105,7 +105,7 @@ Detailed docs: [detection rules](docs/DETECTION_RULES.md) · [risk scoring](docs
 
 ## Getting started
 
-**Prerequisites:** .NET SDK 10 and Node.js 20.19+.
+**Prerequisites:** .NET SDK 10.0.100 or a later 10.0 feature band (pinned in [`global.json`](global.json)) and Node.js 20.19+ or 22.12+ (required by Vite 7).
 
 ```bash
 git clone https://github.com/ranimedogaz1234-dot/finguard-ai.git
