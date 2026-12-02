@@ -163,8 +163,9 @@ dotnet user-secrets set "Assistant:Model"    "<model id>" --project src/FinGuard
 
 ```bash
 dotnet test                                                    # domain + API integration/security
-cd web && npm test                                             # component tests
-cd web && npm run build && npx playwright install chromium && npm run e2e   # E2E, desktop + mobile
+cd web
+npm test                                                       # component tests
+npm run build && npx playwright install chromium && npm run e2e   # E2E, desktop + mobile
 ```
 
 ### Verified results
