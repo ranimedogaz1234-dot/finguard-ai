@@ -116,7 +116,7 @@ cd web && npm install && npm run build && cd ..
 dotnet run --project src/FinGuard.Api          # http://localhost:5080
 ```
 
-On first start the API creates `src/FinGuard.Api/App_Data/finguard.db`, applies migrations and seeds fictional demo data (Development only). Open http://localhost:5080 and sign in with a demo account:
+On first start the API creates `src/FinGuard.Api/App_Data/finguard.db`, applies migrations and seeds fictional demo data (Development only). Open <http://localhost:5080> and sign in with a demo account:
 
 | Role | Email | Password (demo only) |
 |---|---|---|
@@ -124,8 +124,8 @@ On first start the API creates `src/FinGuard.Api/App_Data/finguard.db`, applies 
 | Analyst | `analyst@finguard.demo` | `FinGuard-Demo-2026!` |
 | Analyst | `lina.analyst@finguard.demo` | `FinGuard-Demo-2026!` |
 
-- **Frontend dev server with hot reload:** run `cd web && npm run dev` (http://localhost:5173) while the API is running.
-- **API reference:** http://localhost:5080/scalar (Development only).
+- **Frontend dev server with hot reload:** run `cd web && npm run dev` (<http://localhost:5173>) while the API is running.
+- **API reference:** <http://localhost:5080/scalar> (Development only).
 
 ### Things to try
 
