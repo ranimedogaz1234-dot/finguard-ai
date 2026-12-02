@@ -151,6 +151,8 @@ Settings come from `appsettings.json`, are overridden per environment and by env
 | `Auth:BootstrapAdminEmail` | unset | The only email that can become the first administrator on an empty system |
 | `Auth:AbsoluteSessionMinutes` | `720` | Absolute session lifetime, regardless of activity |
 | `Auth:PublicBaseUrl` | `http://localhost:5173` | Base URL used in password-reset links |
+| `Cors:AllowedOrigins` | empty | Extra browser origins, only needed when the SPA is served from another origin |
+| `OpenApi:Expose` | `false` | Serve OpenAPI and Scalar outside Development |
 
 ```bash
 # Enable a live AI model. The key stays on the server.
