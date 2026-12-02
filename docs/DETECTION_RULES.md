@@ -65,10 +65,10 @@ Open ──► Investigating ──► Escalated ──► (admin) ConfirmedFrau
   └──► Dismissed ◄──┘──► Resolved          (admin can reopen any closed alert)
 ```
 
-* Analysts: Open→Investigating/Dismissed, Investigating→Escalated/Dismissed/Resolved, Escalated→Investigating.
-* Administrators additionally: Investigating/Escalated→ConfirmedFraud, Escalated→Dismissed/Resolved, closed→Investigating.
-* Closing an alert (Dismissed, Resolved, ConfirmedFraud) requires a note.
-* Object-level rule: an alert assigned to someone can only be changed by that person or an administrator.
+- Analysts: Open→Investigating/Dismissed, Investigating→Escalated/Dismissed/Resolved, Escalated→Investigating.
+- Administrators additionally: Investigating/Escalated→ConfirmedFraud, Escalated→Dismissed/Resolved, closed→Investigating.
+- Closing an alert (Dismissed, Resolved, ConfirmedFraud) requires a note.
+- Object-level rule: an alert assigned to someone can only be changed by that person or an administrator.
   Starting an investigation on an unassigned alert assigns it to you.
 
 ## 4. Investigation priority (assistant & dashboard)

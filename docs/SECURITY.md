@@ -33,13 +33,13 @@ each control; anything not listed there has not been tested automatically.
 
 Automated tests show that these controls work as designed. They do not prove the application is free of vulnerabilities. Known gaps:
 
-* **No multi-factor authentication.** Password plus lockout is the only barrier.
-* **Lockout can be abused for denial of service:** five wrong passwords lock any account for 15 minutes.
-* **Registration reveals whether an email exists** ("account already exists"). Login and password reset don't.
-* **Rate limiting is in-memory**, so it doesn't hold across several instances.
-* **Uploaded PDFs are not malware-scanned.** They are stored outside the web root and only served as downloads, but production use should add scanning. PDF parsing runs in-process; the time budget stops the request, not the parsing thread.
-* **Prompt injection:** supplier-controlled text (for example line descriptions) reaches a live model. The model has no tools and can't change data, but it could be manipulated into a misleading answer. Answers are labelled and should be checked against the records.
-* **Single-tenant authorization:** every signed-in user can read all suppliers, invoices and alerts. That's intended for one finance team, but not for multi-tenant use.
-* **Development-only conveniences:** the mail outbox and the demo-account password are only available in Development. Never expose a Development instance publicly.
-* **Dependencies:** `npm audit` and `dotnet list package --vulnerable` run in CI, but new advisories appear over time.
-* **No independent penetration test** has been performed.
+- **No multi-factor authentication.** Password plus lockout is the only barrier.
+- **Lockout can be abused for denial of service:** five wrong passwords lock any account for 15 minutes.
+- **Registration reveals whether an email exists** ("account already exists"). Login and password reset don't.
+- **Rate limiting is in-memory**, so it doesn't hold across several instances.
+- **Uploaded PDFs are not malware-scanned.** They are stored outside the web root and only served as downloads, but production use should add scanning. PDF parsing runs in-process; the time budget stops the request, not the parsing thread.
+- **Prompt injection:** supplier-controlled text (for example line descriptions) reaches a live model. The model has no tools and can't change data, but it could be manipulated into a misleading answer. Answers are labelled and should be checked against the records.
+- **Single-tenant authorization:** every signed-in user can read all suppliers, invoices and alerts. That's intended for one finance team, but not for multi-tenant use.
+- **Development-only conveniences:** the mail outbox and the demo-account password are only available in Development. Never expose a Development instance publicly.
+- **Dependencies:** `npm audit` and `dotnet list package --vulnerable` run in CI, but new advisories appear over time.
+- **No independent penetration test** has been performed.
