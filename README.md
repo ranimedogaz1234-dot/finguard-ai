@@ -145,10 +145,12 @@ Settings come from `appsettings.json`, are overridden per environment and by env
 | `ConnectionStrings:Default` | `Data Source=App_Data/finguard.db` | SQLite file, relative to the API's content root |
 | `Demo:Seed` / `Demo:Password` | on in Development | Seed fictional data into an empty database |
 | `Finance:ApprovalThreshold` | `10000` | Invoices at or above this need admin approval |
+| `Finance:BaseCurrency` | `EUR` | Currency that dashboards aggregate in |
 | `Assistant:Provider` | `None` | `None` (labelled local mode), `Anthropic` or `OpenAI` |
 | `Auth:AllowRegistration` | `true` | Self-registration; new users are Analysts |
 | `Auth:BootstrapAdminEmail` | unset | The only email that can become the first administrator on an empty system |
 | `Auth:AbsoluteSessionMinutes` | `720` | Absolute session lifetime, regardless of activity |
+| `Auth:PublicBaseUrl` | `http://localhost:5173` | Base URL used in password-reset links |
 
 ```bash
 # Enable a live AI model. The key stays on the server.
