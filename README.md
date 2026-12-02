@@ -202,7 +202,8 @@ No real credentials are in the repository. The only committed password belongs t
 
 ## Limitations & roadmap
 
-**Current limitations**
+### Current limitations
+
 - Detection is rule-based; there's no machine-learning model, and thresholds live in code and configuration.
 - PDF extraction reads text PDFs; scanned images would need OCR.
 - There's no email provider: in Development, reset links go to a local outbox.
@@ -210,7 +211,9 @@ No real credentials are in the repository. The only committed password belongs t
 - Dashboards aggregate one base currency, with no FX conversion.
 - The frontend ships as one ~860 kB bundle (245 kB gzipped).
 
-**Roadmap:** MFA (TOTP/WebAuthn) · email delivery · OCR · configurable rule thresholds · multi-tenant organisations · PostgreSQL deployment profile · anomaly-detection model alongside the rules · route-level code splitting · Recharts 3 · container and cloud deployment.
+### Roadmap
+
+MFA (TOTP/WebAuthn) · email delivery · OCR · configurable rule thresholds · multi-tenant organisations · PostgreSQL deployment profile · anomaly-detection model alongside the rules · route-level code splitting · Recharts 3 · container and cloud deployment.
 
 ## Author
 
