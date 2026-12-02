@@ -99,7 +99,7 @@ Detailed docs: [detection rules](docs/DETECTION_RULES.md) · [risk scoring](docs
 | Layer | Technologies |
 |---|---|
 | Backend | ASP.NET Core 10 Web API, C#, EF Core 10 (SQLite), cookie auth + antiforgery, built-in rate limiter, RFC 7807 problem details, OpenAPI + Scalar, health checks, PdfPig |
-| Frontend | React 19, TypeScript, Vite, React Router, TanStack Query, Recharts, custom CSS design system (dark/light, glass panels) |
+| Frontend | React 19, TypeScript 5.8, Vite 7, React Router 7, TanStack Query 5, Recharts 2, custom CSS design system (dark/light, glass panels) |
 | Testing | xUnit, `WebApplicationFactory`, Vitest, Testing Library, Playwright |
 | CI | GitHub Actions: backend, frontend, end-to-end and dependency-audit jobs |
 
