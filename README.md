@@ -220,6 +220,6 @@ No real credentials are in the repository. The only committed password belongs t
 
 MFA (TOTP/WebAuthn) · email delivery · OCR · configurable rule thresholds · multi-tenant organisations · PostgreSQL deployment profile · anomaly-detection model alongside the rules · route-level code splitting · Recharts 3 · container and cloud deployment.
 
-## Author
+## Author 
 
 Built by **Ranime Doggaz**. No open-source license has been chosen yet, so all rights are reserved by the author.
