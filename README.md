@@ -63,7 +63,7 @@ FinGuard runs **deterministic, documented rules** on every invoice, **explains e
 
 **AI financial assistant**: explains risk scores, summarises invoices and alerts, compares suppliers and recommends investigation order. It works with Anthropic or any OpenAI-compatible API, **from the backend only**: the key never reaches the browser, the model only receives financial facts (no supplier contact details), and live answers are labelled as AI-generated.
 
-**Security & administration**: registration, login, logout, password reset, lockout, rate limiting, Admin/Analyst roles, user administration and an audit log. See [Security](#security).
+**Security &  administration**: registration, login, logout, password reset, lockout, rate limiting, Admin/Analyst roles, user administration and an audit log. See [Security](#security).
 
 ## Architecture
 
