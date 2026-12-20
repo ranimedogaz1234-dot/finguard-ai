@@ -1,6 +1,6 @@
 <div align="center">
 
-# FinGuard AI
+# FinGuard AI 
 
 **Explainable financial controls for accounts payable.**<br>
 Invoice verification · Supplier risk intelligence · Fraud detection & investigation · Grounded AI assistant
