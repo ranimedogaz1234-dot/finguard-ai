@@ -16,6 +16,7 @@ jobs:
   backend:
     name: Backend build & tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
@@ -31,6 +32,7 @@ jobs:
   frontend:
     name: Frontend typecheck, unit tests & build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults: { run: { working-directory: web } }
     steps:
       - uses: actions/checkout@v5
@@ -45,6 +47,7 @@ jobs:
     name: End-to-end (desktop + mobile)
     needs: [backend, frontend]
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults: { run: { working-directory: web } }
     steps:
       - uses: actions/checkout@v5
@@ -63,12 +66,21 @@ jobs:
   security:
     name: Dependency audit
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
         with: { global-json-file: global.json }
       - run: dotnet restore FinGuard.slnx
-      - run: dotnet list FinGuard.slnx package --vulnerable --include-transitive 2>&1 | tee vuln.txt; ! grep -q -E "\b(High|Critical)\b" vuln.txt
+      - name: NuGet audit (fails on high or critical)
+        # `shell: bash` turns on pipefail. Without it a failing `dotnet list` was hidden
+        # by `tee`, and the empty report passed the check.
+        shell: bash
+        run: |
+          dotnet list FinGuard.slnx package --vulnerable --include-transitive 2>&1 | tee vuln.txt
+          if grep -qE "\b(High|Critical)\b" vuln.txt; then
+            echo "::error::High or critical NuGet advisory found"; exit 1
+          fi
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: cd web && npm ci && npm audit --audit-level=high --omit=dev && npm audit --audit-level=high

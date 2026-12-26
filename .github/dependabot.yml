@@ -1,0 +1,22 @@
+# Weekly grouped updates, so the dependency audits in CI do not start failing on advisories
+# that already have a compatible fix. Major versions arrive as separate pull requests.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly }
+    groups:
+      web:
+        update-types: [minor, patch]
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      nuget:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions:
+        update-types: [minor, patch]
