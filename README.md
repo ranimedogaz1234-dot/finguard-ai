@@ -8,7 +8,7 @@ Invoice verification · Supplier risk intelligence · Fraud detection & investig
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-14-239120?logo=csharp&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
 ![EF Core](https://img.shields.io/badge/EF%20Core-10-6C3FC5)
 ![Tests](https://img.shields.io/badge/tests-170%20passing-2EA44F)
 
@@ -99,13 +99,13 @@ Detailed docs: [detection rules](docs/DETECTION_RULES.md) · [risk scoring](docs
 | Layer | Technologies |
 |---|---|
 | Backend | ASP.NET Core 10 Web API, C#, EF Core 10 (SQLite), cookie auth + antiforgery, built-in rate limiter, RFC 7807 problem details, OpenAPI + Scalar, health checks, PdfPig |
-| Frontend | React 19, TypeScript 5.8, Vite 7, React Router 7, TanStack Query 5, Recharts 2, custom CSS design system (dark/light, glass panels) |
+| Frontend | React 19, TypeScript 7, Vite 7, React Router 8, TanStack Query 5, Recharts 2, custom CSS design system (dark/light, glass panels) |
 | Testing | xUnit, `WebApplicationFactory`, Vitest, Testing Library, Playwright |
 | CI | GitHub Actions: backend, frontend, end-to-end and dependency-audit jobs |
 
 ## Getting started
 
-**Prerequisites:** .NET SDK 10.0.100 or a later 10.0 feature band (pinned in [`global.json`](global.json)) and Node.js 20.19+ or 22.12+ (required by Vite 7).
+**Prerequisites:** .NET SDK 10.0.100 or a later 10.0 feature band (pinned in [`global.json`](global.json)) and Node.js 22.22+, 24 or 26+ (required by React Router 8 and Vitest 5). CI runs on Node.js 22.
 
 ```bash
 git clone https://github.com/ranimedogaz1234-dot/finguard-ai.git
